@@ -1,0 +1,191 @@
+
+<style>
+  .cs-root { padding: 1.5rem 0; font-family: var(--font-sans); }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); margin: 0 0 8px; }
+  .section-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 1rem; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .metric-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.9rem 1rem; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin: 2px 0 0; }
+  .metric-down { color: #A32D2D; }
+  .metric-up { color: #3B6D11; }
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px; background: var(--color-border-tertiary); }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-dot { position: absolute; left: -17px; top: 4px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--color-border-secondary); background: var(--color-background-primary); }
+  .tl-dot.shock { background: #E24B4A; border-color: #A32D2D; }
+  .tl-dot.pivot { background: #1D9E75; border-color: #0F6E56; }
+  .tl-dot.crisis { background: #BA7517; border-color: #854F0B; }
+  .tl-year { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin: 0 0 2px; }
+  .tl-desc { font-size: 14px; color: var(--color-text-primary); margin: 0; line-height: 1.5; }
+  .tl-note { font-size: 12px; color: var(--color-text-secondary); margin: 2px 0 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); font-weight: 500; margin-right: 4px; margin-bottom: 4px; }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .badge-blue { background: #E6F1FB; color: #185FA5; }
+  .badge-gray { background: #F1EFE8; color: #5F5E5A; }
+  .note-box { border-left: 3px solid #BA7517; background: #FAEEDA; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 0.8rem 1rem; margin-bottom: 12px; }
+  .note-title { font-size: 13px; font-weight: 500; color: #633806; margin: 0 0 4px; }
+  .note-text { font-size: 13px; color: #854F0B; margin: 0; line-height: 1.6; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  h3.block-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 10px; }
+  .list-plain { margin: 0; padding: 0 0 0 16px; }
+  .list-plain li { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; margin-bottom: 4px; }
+  .li-muted { color: var(--color-text-secondary) !important; }
+  @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+
+<div class="cs-root">
+  <h2 style="font-size:22px; font-weight:500; color:var(--color-text-primary); margin:0 0 4px;">Shutterstock — Case Study</h2>
+  <p style="font-size:14px; color:var(--color-text-secondary); margin:0 0 1.5rem;">Nền tảng stock photo bị AI disrupt — và những nước đi gây tranh cãi</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <p class="metric-label">Giá cổ phiếu đỉnh (10/2021)</p>
+      <p class="metric-val">$128</p>
+      <p class="metric-sub">All-time high SSTK</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Giá hiện tại (6/2026)</p>
+      <p class="metric-val metric-down">~$13</p>
+      <p class="metric-sub metric-down">▼ ~90% từ đỉnh</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Revenue 2024</p>
+      <p class="metric-val">$935M</p>
+      <p class="metric-sub metric-up">▲ 6.9% YoY</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Net income 2024</p>
+      <p class="metric-val metric-down">$35.9M</p>
+      <p class="metric-sub metric-down">▼ 67% so với 2023</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">AI licensing 2023</p>
+      <p class="metric-val metric-up">$104M</p>
+      <p class="metric-sub">Deal với OpenAI, Meta, Apple</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">FTC Settlement (5/2026)</p>
+      <p class="metric-val metric-down">$35M</p>
+      <p class="metric-sub metric-down">Deceptive subscription</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="two-col">
+    <div>
+      <h3 class="block-title">1. Thu thập thông tin</h3>
+      <div class="card">
+        <p class="section-label">Case trước AI</p>
+        <ul class="list-plain">
+          <li>Sản phẩm: nền tảng license ảnh/video/nhạc royalty-free</li>
+          <li>User: marketer, designer, agency, media company</li>
+          <li>Họ trả tiền vì: ảnh chất lượng cao + legal clearance (không bị kiện bản quyền)</li>
+          <li>Thắng nhờ: kho ảnh khổng lồ 600M+ assets, contributor network toàn cầu</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="section-label">AI Shock — mốc thời gian</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot shock"></div>
+            <p class="tl-year">2022</p>
+            <p class="tl-desc">Midjourney v3, DALL-E 2, Stable Diffusion ra mắt</p>
+            <p class="tl-note">Ai cũng có thể gen ảnh từ text prompt, miễn phí</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot pivot"></div>
+            <p class="tl-year">Jan 2023</p>
+            <p class="tl-desc">Shutterstock ra AI generator, deal 6 năm với OpenAI</p>
+            <p class="tl-note">Bán data training cho Big Tech — pivot thành B2B data</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-year">Jun 2023</p>
+            <p class="tl-desc">Mở category AI-generated images — 600K ảnh AI</p>
+            <p class="tl-note">1 năm sau tăng 6x lên 3.6M ảnh AI trong thư viện</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot crisis"></div>
+            <p class="tl-year">2024–2025</p>
+            <p class="tl-desc">Net income giảm 67%, cổ phiếu rơi dưới $20</p>
+            <p class="tl-note">Revenue tăng nhưng margin sụp đổ vì chi phí AI</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot shock"></div>
+            <p class="tl-year">May 2026</p>
+            <p class="tl-desc">FTC phạt $35M vì subscription deceptive practices</p>
+            <p class="tl-note">Tự động gia hạn, khó hủy, charge ẩn</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="section-label">Tác động quan sát được</p>
+        <ul class="list-plain">
+          <li><span class="badge badge-red">Stock</span> SSTK từ $128 → ~$13 (−90%)</li>
+          <li><span class="badge badge-red">Profit</span> Net income giảm 67% năm 2024</li>
+          <li><span class="badge badge-amber">Merger</span> Đang merge với Getty Images ($3.7B) để tồn tại</li>
+          <li><span class="badge badge-red">Legal</span> FTC phạt $35M — subscription trap</li>
+          <li><span class="badge badge-gray">Contributors</span> Download count giảm, payout giảm</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="block-title">2. Phân tích</h3>
+      <div class="card">
+        <p class="section-label">Trước AI — JTBD của user là gì?</p>
+        <ul class="list-plain">
+          <li>Job: cần ảnh đẹp, đúng mood, dùng được ngay cho commercial project</li>
+          <li>Giả định thắng: chỉ photographer chuyên nghiệp mới tạo được ảnh chất lượng cao</li>
+          <li>Giả định thắng 2: mua license = được bảo vệ pháp lý — đây là value thực sự</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="section-label">Sau AI — JTBD có đổi không?</p>
+        <ul class="list-plain">
+          <li>Job giữ nguyên: vẫn cần ảnh cho dự án</li>
+          <li class="li-muted">Cách hoàn thành job đổi: gen ảnh bằng AI trong 10 giây, miễn phí hoặc rẻ hơn nhiều</li>
+          <li class="li-muted">Phân khúc bị xóa: generic stock (office scene, happy people, product placeholder) — AI làm được y chang</li>
+          <li>Phân khúc còn lại: editorial (news, historical), legal clearance cao, ultra-specific niche</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="section-label">Cục diện mới</p>
+        <ul class="list-plain">
+          <li><span class="badge badge-red">Thua</span> Shutterstock, Getty — mất segment generic stock</li>
+          <li><span class="badge badge-green">Thắng</span> Adobe (tích hợp Firefly vào Photoshop ngay) — giữ user trong ecosystem</li>
+          <li><span class="badge badge-green">Thắng</span> Midjourney, DALL-E — đáp ứng job với cost gần 0</li>
+          <li><span class="badge badge-amber">Pivot</span> Shutterstock bán data training cho Big Tech — revenue mới nhưng không bền</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="section-label">Ai thắng trong phân khúc còn lại?</p>
+        <ul class="list-plain">
+          <li>Thắng nhờ: legal indemnification (bảo đảm pháp lý khi dùng AI image thương mại)</li>
+          <li>Shutterstock cố tận dụng điểm này — nhưng bị cạnh tranh bởi Adobe Stock cũng có indemnification</li>
+          <li>Phân khúc editorial còn nguyên vì AI không thể fake news photo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="note-box">
+    <p class="note-title">⚠️ Note quan trọng: Nghịch lý AI images trên Shutterstock</p>
+    <p class="note-text">Shutterstock hiện cho phép AI-generated images trong thư viện (3.6M+ ảnh, tăng 6x trong 1 năm). Nhưng vẫn bắt người dùng trả phí license như ảnh thật. Vấn đề: ảnh AI không có copyright owner thực sự (theo US Copyright Office, AI output không đủ điều kiện copyright). Shutterstock "bán" license cho thứ mà về mặt pháp lý không ai sở hữu — trong khi người dùng hoàn toàn có thể tự gen ảnh tương tự miễn phí bằng Midjourney. Đây là dấu hiệu một công ty đang cố kéo dài mô hình cũ thay vì thực sự đổi mới.</p>
+  </div>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top: 1rem;">
+    <button onclick="sendPrompt('Phân tích sâu hơn về JTBD của Shutterstock user trước và sau AI')">Phân tích JTBD sâu hơn ↗</button>
+    <button onclick="sendPrompt('So sánh Shutterstock vs Adobe Stock trong cuộc chiến AI')">So sánh với Adobe Stock ↗</button>
+    <button onclick="sendPrompt('Viết báo cáo hoàn chỉnh Lab Assignment 1 về Shutterstock bằng tiếng Việt')">Viết báo cáo hoàn chỉnh ↗</button>
+  </div>
+</div>
